@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/* Per-child accent colours injected as CSS custom properties on each child's
+   container. Components reference var(--child-color) for borders, chips, etc. */
+:root {
+  --child-color: #6366f1;
+}
+
+/* Smooth scrolling site-wide */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Large tap targets for mobile */
+button, [role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+}

@@ -1,0 +1,40 @@
+# Go
+backend/bin/
+*.exe
+*.test
+*.out
+
+# Go module cache (not committed)
+# vendor/ is intentionally omitted — use go modules
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment and secrets
+.env
+config.yaml
+!config.example.yaml
+
+# Data directory (SQLite DB, badges, avatars — lives on host volume)
+data/
+
+# Docker
+.dockerignore
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Test coverage
+coverage.out
+coverage.html

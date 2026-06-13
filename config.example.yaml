@@ -1,0 +1,113 @@
+# ChoreBounty Configuration Example
+# Copy to config.yaml and fill in your family's details.
+# config.yaml is gitignored — never commit it.
+
+app:
+  name: "ChoreBounty"
+  currency: "$"              # currency symbol displayed in UI
+  week_default_award: 5.00  # default award amount per child per week close
+  week_start: "monday"       # week always runs Mon–Sun
+
+ai:
+  # OpenRouter API key — can also be set via OPENROUTER_API_KEY env var.
+  # The ${VAR} syntax is expanded from environment variables at startup.
+  openrouter_api_key: "${OPENROUTER_API_KEY}"
+  text_model: "openai/gpt-4o-mini"    # used for summaries and blurbs
+  image_model: "openai/dall-e-3"      # used for weekly badge images
+  progress_blurb_ttl_hours: 6         # how often mid-week blurbs regenerate
+
+# Children — each needs a unique id, a personal email, and an accent colour.
+# initial_balance is the starting amount shown in the app (informational only;
+# actual money is tracked in your external bank app).
+children:
+  - id: emily
+    name: Emily
+    email: emily@family.example
+    color: "#FF6B9D"                   # hex accent colour for this child's UI
+    avatar: avatars/emily.png          # path relative to APP_DATA_DIR
+    initial_balance: 42.00
+
+  - id: richard
+    name: Richard
+    email: richard@family.example
+    color: "#4ECDC4"
+    avatar: avatars/richard.png
+    initial_balance: 38.50
+
+# Parents — can do everything children can, plus close weeks and set awards.
+parents:
+  - name: Mum
+    email: mum@family.example
+    avatar: avatars/mum.png
+  - name: Dad
+    email: dad@family.example
+    avatar: avatars/dad.png
+
+# Recurring weekly tasks — stamped into each new week automatically.
+# applicable_to: all  OR  [child-id, child-id, ...]
+# days: all           OR  [mon, tue, wed, thu, fri, sat, sun]
+task_templates:
+  - name: "Pantry Audit"
+    description: "Check for expired items; organize snacks."
+    applicable_to: all
+    days: all
+
+  - name: "Laundry Duties"
+    description: "Hang laundry; deliver clothes to drawers."
+    applicable_to: all
+    days: all
+
+  - name: "Balcony Care"
+    description: "Water plants; clean sliding door glass."
+    applicable_to: all
+    days: all
+
+  - name: "Recycling Run"
+    description: "Take rubbish/recycling to the bin room."
+    applicable_to: all
+    days: all
+
+  - name: "Device Detailer"
+    description: "Clean screens (tablets, phones, TVs)."
+    applicable_to: all
+    days: all
+
+  - name: "Mail Retrieval"
+    description: "Fetch/sort mail; collect any parcels."
+    applicable_to: all
+    days: all
+
+  - name: "Home Tidy"
+    description: "Dusting, mirrors, vacuuming, and putting things away."
+    applicable_to: all
+    days: all
+
+  - name: "Pet Care"
+    description: "Feed Timka & Marsy; brushing and playing."
+    applicable_to: all
+    days: all
+
+  - name: "School Prep"
+    description: "Pack lunch boxes, water bottles, and shoes."
+    applicable_to: all
+    days: [mon, tue, wed, thu, fri]
+
+  - name: "Cooking"
+    description: "Prepare noodles, sandwiches, fried eggs and other basic meals."
+    applicable_to: all
+    days: all
+
+  - name: "Homework"
+    description: "Finish homework for Saturday school."
+    applicable_to: [emily]
+    days: [sat]
+
+  - name: "Reading"
+    description: "Read extra/additional books in spare time."
+    applicable_to: all
+    days: all
+
+  - name: "Small Home Repairs"
+    description: "Use your screwdriver kit to fix small things or replace batteries."
+    applicable_to: all
+    days: all
